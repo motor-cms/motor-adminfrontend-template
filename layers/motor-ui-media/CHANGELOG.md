@@ -1,5 +1,12 @@
 # @motor-cms/ui-media
 
+## 4.12.8-rc.0
+
+### Patch Changes
+
+- Updated dependencies [d0c0bb7]
+  - @motor-cms/ui-core@4.12.8-rc.0
+
 ## 4.12.7
 
 ### Patch Changes

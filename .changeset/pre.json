@@ -6,5 +6,7 @@
     "@motor-cms/ui-core": "4.12.7",
     "@motor-cms/ui-media": "4.12.7"
   },
-  "changesets": []
+  "changesets": [
+    "en-2491-text-einfuegen"
+  ]
 }

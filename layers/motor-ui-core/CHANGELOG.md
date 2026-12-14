@@ -1,5 +1,11 @@
 # @motor-cms/ui-core
 
+## 4.12.8-rc.0
+
+### Patch Changes
+
+- d0c0bb7: Formular-Texteditor (`FormInputsRichTextEditor`, z. B. Suchkonfigurationen): Eingefügte Zeilen mit getipptem „•“ werden echte Listenpunkte, Listen, Überschriften und Zitate sind im Editor sichtbar, auch ohne Tailwind Typography (EN-2491).
+
 ## 4.12.7
 
 ### Patch Changes
