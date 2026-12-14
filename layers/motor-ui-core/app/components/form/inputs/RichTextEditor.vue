@@ -6,6 +6,7 @@ import StarterKit from '@tiptap/starter-kit'
 import Link from '@tiptap/extension-link'
 import Underline from '@tiptap/extension-underline'
 import { LINK_TARGET } from '../../../types/link-target'
+import { convertTextBullets } from '../../../utils/pasted-text-bullets'
 
 const props = defineProps<{
   modelValue: string
@@ -52,7 +53,9 @@ const editor = useEditor({
   editorProps: {
     attributes: {
       class: 'outline-none min-h-[160px] px-3 py-2 prose prose-sm max-w-none focus:outline-none'
-    }
+    },
+    // Fonts, colours and classes of pasted text drop out by the schema; typed bullets become a list (EN-2491).
+    transformPastedHTML: convertTextBullets
   },
   onUpdate: ({ editor: ed }) => {
     if (!ed.isDestroyed) {
@@ -207,6 +210,40 @@ function handleLinkRemove() {
 <style scoped>
 :deep(.tiptap) {
   min-height: 160px;
+}
+
+/* `prose` needs Tailwind Typography, which the admin does not load: the list and
+   heading buttons changed the HTML but showed nothing (EN-2491, like ZRMDEV-193). */
+:deep(.tiptap ul) {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin: 0 0 0.75rem;
+}
+
+:deep(.tiptap ol) {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  margin: 0 0 0.75rem;
+}
+
+:deep(.tiptap li) {
+  display: list-item;
+}
+
+:deep(.tiptap h2),
+:deep(.tiptap h3) {
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+}
+
+:deep(.tiptap h2) { font-size: 1.35em; }
+:deep(.tiptap h3) { font-size: 1.15em; }
+
+:deep(.tiptap blockquote) {
+  border-left: 3px solid var(--ui-border);
+  padding-left: 1rem;
+  margin: 0 0 0.75rem;
 }
 
 :deep(.tiptap p.is-editor-empty:first-child::before) {
